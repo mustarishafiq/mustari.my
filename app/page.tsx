@@ -48,13 +48,29 @@ const steps = [
 
 const jsonLd = {
   "@context": "https://schema.org",
-  "@type": "Person",
-  name: person.name,
-  url: site.url,
-  jobTitle: career[0].title,
-  worksFor: { "@type": "Organization", name: career[0].company },
-  description: person.description,
-  ...(site.linkedin ? { sameAs: [site.linkedin] } : {}),
+  "@graph": [
+    { "@type": "WebSite", "@id": `${site.url}/#website`, url: `${site.url}/`, name: "mustari.my", alternateName: person.name, inLanguage: "en" },
+    {
+      "@type": "ProfilePage",
+      "@id": `${site.url}/#page`,
+      url: `${site.url}/`,
+      name: `${person.name}, ${person.positioning}`,
+      isPartOf: { "@id": `${site.url}/#website` },
+      mainEntity: { "@id": `${site.url}/#person` },
+    },
+    {
+      "@type": "Person",
+      "@id": `${site.url}/#person`,
+      name: person.name,
+      url: `${site.url}/`,
+      ...(site.portrait ? { image: `${site.url}${site.portrait}` } : {}),
+      jobTitle: career[0].title,
+      worksFor: { "@type": "Organization", name: career[0].company },
+      description: person.description,
+      knowsAbout: expertise.flatMap((e) => e.items),
+      ...(site.linkedin ? { sameAs: [site.linkedin] } : {}),
+    },
+  ],
 };
 
 const mail = (subject: string) => `mailto:${site.email}?subject=${encodeURIComponent(subject)}`;

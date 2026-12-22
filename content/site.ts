@@ -24,4 +24,7 @@ export const person = {
   tagline: "Bridging business strategy, technology & execution.",
   description:
     "Mustari Shafiq is an IT and digital solutions leader working across IT management, project delivery, business analysis, consulting and hands-on implementation.",
+  /** Shown under the title when the link is shared. */
+  shareDescription:
+    "I turn business challenges into digital solutions. See my experience, the systems I have worked on, and how to reach me.",
 };
