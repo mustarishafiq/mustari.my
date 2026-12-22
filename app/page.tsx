@@ -134,7 +134,7 @@ export default function Home() {
                     <div className="portrait-figure">
                       <Mark className="portrait-mark" />
                       <div className="portrait-cut">
-                      <Image src={site.portrait} alt={`Portrait of ${person.name}`} width={903} height={1380} />
+                      <Image src={site.portrait} alt={`Portrait of ${person.name}`} width={960} height={1419} />
                       <span className="portrait-light" aria-hidden="true" />
                       </div>
                     </div>
