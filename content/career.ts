@@ -13,11 +13,12 @@ export const career: Role[] = [
     title: "Senior IT Executive",
     period: "April 2026 to present",
     points: [
-      "IT management and operations",
-      "Business analysis, requirements gathering and stakeholder coordination",
-      "Project management and development of internal business systems",
-      "DevOps, infrastructure and CI/CD",
-      "AI integration and business automation",
+      "Lead and manage more than 20 deployed systems serving about 180 staff",
+      "Developed internal systems for sales, inventory, marketing campaigns, HR and executive reporting with Laravel and React",
+      "Maintain GitLab CI/CD pipelines across 20 projects, from testing to production deployment",
+      "Connected internal systems to AI assistants through MCP, so business data can be queried in plain language",
+      "Automated data syncing from marketplaces, ad platforms, point of sale and couriers",
+      "Gather requirements and coordinate stakeholders across departments",
     ],
   },
   {
@@ -26,6 +27,7 @@ export const career: Role[] = [
     area: "Project Management Office",
     period: "2025 to March 2026",
     points: [
+      "Worked on four major client projects in metal manufacturing, local government and food supply",
       "Handled URS, UAT, PAT and training for clients and end users",
       "Wrote user manuals and technical documentation",
       "Tracked projects and tasks in Jira",
@@ -51,7 +53,7 @@ export const career: Role[] = [
     points: [
       "Moved the team from Waterfall to a Hybrid methodology",
       "Introduced functional and software requirements documents (FRD and SRS)",
-      "Ranked Top 2 in performance evaluation",
+      "Ranked Top 2 across the whole company in performance evaluation",
     ],
   },
   {

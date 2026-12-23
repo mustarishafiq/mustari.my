@@ -67,6 +67,7 @@ const jsonLd = {
       jobTitle: career[0].title,
       worksFor: { "@type": "Organization", name: career[0].company },
       description: person.description,
+      alumniOf: { "@type": "CollegeOrUniversity", name: education[0].school },
       knowsAbout: expertise.flatMap((e) => e.items),
       ...(site.linkedin ? { sameAs: [site.linkedin] } : {}),
     },
@@ -253,6 +254,7 @@ export default function Home() {
                   {education.map((e) => (
                     <li key={e.school}>
                       <p className="font-semibold">{e.school}</p>
+                      {e.degree && <p>{e.degree}</p>}
                       <p className="text-base text-ink-soft">{e.period}</p>
                     </li>
                   ))}
@@ -265,7 +267,7 @@ export default function Home() {
         </section>
 
         <div className="drift-band" aria-hidden="true">
-          {skills.slice(0, 1).concat(skills.slice(2, 3)).map((s, row) => (
+          {[skills.slice(0, 2), skills.slice(3, 5)].map((pair) => ({ name: pair[0].name, items: pair.map((s) => s.items).join(", ") })).map((s, row) => (
             <p key={s.name} data-drift className={`drift ${row ? "drift-back" : ""}`}>
               {[...s.items.split(", "), ...s.items.split(", ")].map((x, i) => <span key={i}>{x}</span>)}
             </p>
