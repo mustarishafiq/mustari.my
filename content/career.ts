@@ -90,3 +90,11 @@ export const career: Role[] = [
     ],
   },
 ];
+
+// Shown as numbers in the About section.
+export const highlights = [
+  { value: "20+", label: "deployed systems I lead" },
+  { value: "~180", label: "staff they serve" },
+  { value: "20", label: "CI/CD pipelines I maintain" },
+  { value: "4 years", label: "from developer to Head of Department" },
+];

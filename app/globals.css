@@ -70,6 +70,13 @@
   /* The portrait stands in the scene: city behind, mark, then figure. */
   .about { overflow: clip; }
   .about::before { background: linear-gradient(270deg, rgb(5 13 32 / 0.9), rgb(5 13 32 / 0.68) 42%, transparent 68%); }
+  .ask { position: relative; margin-top: 0.75rem; padding: 1.1rem 1.35rem; border-radius: 1.1rem 1.1rem 1.1rem 0; background: var(--color-royal); color: #fff; font-size: 1.25rem; font-weight: 500; line-height: 1.4; }
+
+  .highlights { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem 1.5rem; padding-block: 0.75rem 0.25rem; }
+  .highlights > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; padding-left: 0.9rem; border-left: 3px solid var(--color-signal); }
+  .highlights dd { color: #fff; font-size: 1.75rem; font-weight: 600; font-stretch: 116%; line-height: 1.15; letter-spacing: -0.02em; }
+  .highlights dt { margin-top: 0.15rem; font-size: 1rem; line-height: 1.35; }
+
   .portrait { position: relative; }
   .portrait-figure { position: absolute; bottom: 0; left: 50%; height: min(74%, 38rem); aspect-ratio: 960 / 1419; translate: calc(-50% + var(--mx, 0) * -14px) calc((1 - var(--in, 1)) * 16%); }
   .portrait-figure img { width: 100%; height: 100%; }
@@ -139,7 +146,6 @@
   .system { border-top: 1px solid var(--color-steel); transition: color 0.35s; }
   .motion .system h3 { transition: color 0.35s; }
   .system.active h3 { color: var(--color-signal); }
-
 
   .rail { position: absolute; background: var(--color-royal); transform-origin: top left; }
   .bead { background: var(--color-paper); border: 3px solid rgb(10 26 53 / 0.3); border-radius: 50%; transition: background-color 0.3s, border-color 0.3s; }

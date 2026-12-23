@@ -5,8 +5,8 @@ import { SiteMotion } from "@/components/site-motion";
 import { StepArt } from "@/components/step-art";
 import { SystemMap } from "@/components/system-map";
 import { education, languages, skills } from "@/content/background";
-import { career } from "@/content/career";
-import { categories } from "@/content/portfolio";
+import { career, highlights } from "@/content/career";
+import { caseStudy, categories } from "@/content/portfolio";
 import { person, site } from "@/content/site";
 
 const nav = [
@@ -173,6 +173,14 @@ export default function Home() {
                       That mix is what I bring: I can discuss priorities with management, write the requirements, and
                       work through the technical detail with developers.
                     </p>
+                    <dl className="highlights">
+                      {highlights.map((h) => (
+                        <div key={h.label}>
+                          <dt>{h.label}</dt>
+                          <dd>{h.value}</dd>
+                        </div>
+                      ))}
+                    </dl>
                     {site.resume && <p className="mid"><a className="text-link text-white" href={site.resume} download>Download my resume (PDF)</a></p>}
                   </div>
                 </div>
@@ -205,6 +213,29 @@ export default function Home() {
               ))}
             </ul>
           </div>
+          <article className="mt-20 lg:mt-32">
+            <div className="grid gap-8 lg:grid-cols-[7fr_5fr] lg:items-end lg:gap-20">
+              <div className="mid">
+                <h2 data-light className="!text-[clamp(1.6rem,1.2rem+1.8vw,2.75rem)]">{caseStudy.title}</h2>
+                <p className="mt-4 text-mist">{caseStudy.meta}</p>
+              </div>
+              <figure>
+                <figcaption className="text-base text-mist">The kind of question it can answer</figcaption>
+                <blockquote className="ask">{caseStudy.question}</blockquote>
+              </figure>
+            </div>
+            <div data-track className="mt-12">
+              <div className="step-line" aria-hidden="true"><div className="step-fill" /></div>
+              <div className="mt-8 grid gap-8 lg:grid-cols-3 lg:gap-12">
+                {caseStudy.parts.map((p) => (
+                  <div key={p.name}>
+                    <h3 className="!text-xl">{p.name}</h3>
+                    <p className="mt-2 text-mist">{p.text}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </article>
         </div></section>
 
         <section id="experience" className="on-paper bg-paper text-navy">

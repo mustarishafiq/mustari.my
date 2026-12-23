@@ -32,3 +32,24 @@ export const categories: Category[] = [
   { name: "Infrastructure, DevOps & Security", summary: "The hosting, deployment and access foundations that systems run on.", icon: ServerCog, contributions: [] },
   { name: "Other Business Applications", summary: "Applications for needs that fall outside the categories above.", icon: LayoutGrid, contributions: [] },
 ];
+
+// Anonymised. Keep system names, staff names and customer data out of it.
+export const caseStudy = {
+  title: "Getting answers from business systems in plain language",
+  meta: "Case study, June to December 2026. In production.",
+  question: "Which tasks are overdue, and which team owns them?",
+  parts: [
+    {
+      name: "The problem",
+      text: "Business information sat in separate systems. A report that crossed them could mean opening each one, or asking IT to pull the data together.",
+    },
+    {
+      name: "What I built",
+      text: "An integration layer on the Model Context Protocol (MCP), so AI assistants reach the systems through one entry point. Every system follows the same API standard. Access is set per person and per system, and requests are limited and logged.",
+    },
+    {
+      name: "The result",
+      text: "More than five systems are connected, and it works with more than one AI platform. Management has used it for reports built on real business data.",
+    },
+  ],
+};
