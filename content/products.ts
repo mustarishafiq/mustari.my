@@ -1,0 +1,184 @@
+import { site } from "./site";
+
+export type Screen = {
+  /** Pictures: public/work/<slug>-<id>.webp (1920 x 1200) and <slug>-<id>-phone.webp. */
+  id: string;
+  name: string;
+  text: string;
+  alt: string;
+  /** "wide" has no phone picture, "phone" has no wide one. */
+  only?: "wide" | "phone";
+  /** The wide picture's size, when it is not 1920 x 1200. */
+  size?: [number, number];
+};
+
+export type Product = {
+  /** Its address, and the start of its picture names. */
+  slug: string;
+  name: string;
+  /** One line, under the name on its own page and on its card. */
+  lead: string;
+  problem: string;
+  meaning?: string;
+  /** Picture on the home page's card, 1920 x 1200 or 1600 x 1000. */
+  cover: string;
+  screens: Screen[];
+  facts: [string, string][];
+  /** Shown as a link where the code is open source. */
+  code?: string;
+  demo?: string | null;
+};
+
+const github = (name: string) => `https://github.com/mustarishafiq/${name}`;
+
+/** My own products, so unlike the systems in portfolio.ts they can be named and shown. The first one gets the big place. */
+export const products: Product[] = [
+  {
+    slug: "sahut",
+    name: "Sahut",
+    lead: "One inbox for every WhatsApp number and mailbox a business has.",
+    problem: "A shop with several WhatsApp numbers answers its customers from several phones, and messages get missed. Sahut brings the numbers and the email together, so the team sees who is waiting, who is answering and what was promised.",
+    meaning: "Sahut is Malay for answering when someone calls.",
+    cover: "sahut-inbox",
+    demo: site.sahutDemo,
+    screens: [
+      { id: "today", name: "Start with who is waiting", text: "The first page lists the customers without an answer, longest wait first. Take one, and the team knows it is yours.", alt: "Today: six customers waiting for an answer, with how long each has waited" },
+      { id: "inbox", name: "Answer from one place", text: "Every chat and email comes to the same inbox, and the reply goes out from the number the customer wrote to. The team can leave notes that the customer never sees.", alt: "The inbox: a conversation with a customer, with a team note between the messages" },
+      { id: "live", name: "Watch it as it happens", text: "The live page shows each conversation moving, who is answering and whose wait is getting long. It can fill a screen on the office wall.", alt: "Live: a card for each conversation, with a clock for how long the customer has waited" },
+      { id: "tickets", name: "Follow a problem to the end", text: "A complaint or a late delivery becomes a ticket with an owner and a priority. Rules can open one when a message has certain words.", alt: "Tickets, grouped by open, waiting and resolved" },
+      { id: "customer", name: "Remember the customer", text: "Their number, address, notes, labels and past tickets sit together, so whoever answers knows the history.", alt: "A customer’s page: their picture, details, notes and history" },
+      { id: "reports", name: "See how the team is doing", text: "How fast customers get an answer, when they write, what they need and who does the work.", alt: "Reports: answer time and message charts for the last seven days" },
+    ],
+    facts: [
+      ["Connects to", "WhatsApp numbers, the official WhatsApp API, Gmail, Microsoft 365 and other mailboxes"],
+      ["For the team", "Accounts by invitation, roles and two-step sign-in"],
+      ["Works on", "Phone, tablet and computer, in Malay and English, light and dark"],
+      ["Built with", "Laravel, React, TypeScript and Tailwind CSS"],
+    ],
+  },
+  {
+    slug: "padanbank",
+    name: "PadanBank",
+    lead: "Finds out which customer paid which invoice.",
+    problem: "Someone in accounts opens the bank statement, opens the invoice list, and checks line by line who has paid. Names are cut short, one payment covers two invoices, and the amount can be a little off. PadanBank suggests the match and explains it. A person decides.",
+    meaning: "Padan is Malay for match.",
+    cover: "padanbank-dashboard",
+    code: github("padanbank"),
+    screens: [
+      { id: "dashboard", name: "See where the money stands", text: "Every payment flows into a status: confirmed, certain, to review or no match. Below it are weekly income, unpaid invoices and who owes the most.", alt: "PadanBank’s dashboard: money in, drawn as lines that flow to each status" },
+      { id: "review", name: "Decide one row at a time", text: "The bank line is on the left, the suggested invoice on the right, and the score between them. Certain matches can be confirmed together.", alt: "The review list: payments beside the invoices they may belong to" },
+      { id: "match", name: "Know why it was suggested", text: "Each clue adds points: the invoice number, the amount, the name and the date. It learns payer names from every confirmation.", alt: "One match, with the clues that support it" },
+      { id: "pdf", name: "Read the statement as it comes", text: "Excel, CSV or PDF, from any bank. For a PDF it rebuilds the table, then checks every line against the running balance.", alt: "A PDF statement that was read and agrees with its balance", only: "wide" },
+      { id: "reminders", name: "Remind the ones who are late", text: "A message is ready in three tones, for a person to read and send. A customer whose payment may already be in is left out until it is checked.", alt: "Overdue customers, each with a reminder to write", only: "wide" },
+    ],
+    facts: [
+      ["Large payments", "Need a second person, and payments split to stay under the limit are pointed out"],
+      ["For the team", "Staff, supervisor and admin roles, with a history of every decision"],
+      ["Many companies", "Each company’s data is kept apart in the database itself"],
+      ["Built with", "Laravel, React, TypeScript, PostgreSQL and Docker"],
+    ],
+  },
+  {
+    slug: "mcp-gateway",
+    name: "MCP Gateway",
+    lead: "Lets AI apps use a system that only has an ordinary API.",
+    problem: "Many systems have an API but cannot be used from Claude, ChatGPT or Cursor. MCP Gateway sits in between. Import the API once, choose what the AI may use, and get one address that works in any compatible app. The original system does not change.",
+    cover: "mcp-gateway-systems",
+    code: github("mcp-gateway"),
+    screens: [
+      { id: "systems", name: "See what is plugged in", text: "Systems on one side, AI apps on the other, and each call moving between them as it happens.", alt: "The live map: four systems joined to AI apps through the gateway" },
+      { id: "add", name: "Add a system in three steps", text: "Bring an OpenAPI, Swagger or Postman file, or paste a cURL command. Then pick the endpoints. Anything that changes data stays off until an admin turns it on.", alt: "Choosing endpoints while adding a system", only: "wide" },
+      { id: "test", name: "Try a tool before the AI does", text: "Run it from the dashboard and see the exact answer. The gateway adds the system’s password itself, and the AI never sees it.", alt: "Testing a tool and reading its answer" },
+      { id: "log", name: "Know what was called", text: "Every call is recorded, with the success rate and the most used tools for the last 24 hours.", alt: "The call log with a chart, the success rate and the most used tools", only: "wide" },
+      { id: "tv", name: "Put it on the wall", text: "A full-screen display for the office TV shows the day at a glance.", alt: "The TV display: a clock of the last 24 hours of calls", only: "wide", size: [1280, 720] },
+    ],
+    facts: [
+      ["Access", "Set per person and per system, with reading and writing kept separate"],
+      ["Sign-in", "OAuth for the AI apps, and personal tokens for the ones without it"],
+      ["Works on", "Phone, tablet, computer and TV"],
+      ["Built with", "TypeScript, Node.js, PostgreSQL and Docker"],
+    ],
+  },
+  {
+    slug: "selaras",
+    name: "Selaras",
+    lead: "Project management for every team, not only developers.",
+    problem: "Project tools are often made for software teams, so marketing, finance and HR go back to spreadsheets. Selaras starts from a template for each kind of team, and they can change the statuses, fields and approvals without code.",
+    meaning: "Selaras is Malay for in step with each other.",
+    cover: "selaras-board",
+    screens: [
+      { id: "board", name: "Move the work along", text: "Drag a card when its status changes, or change it from your phone. The same tasks can be seen as a list, a timeline, a sprint or a report.", alt: "A project board with cards grouped by status" },
+      { id: "work", name: "Open it and know what to do", text: "My work shows what is late, what is due and what waits for your approval, from every project.", alt: "My work: late tasks, approvals and the coming days" },
+      { id: "schedule", name: "Plan around real days", text: "Weekends, public holidays and linked tasks are counted when a date moves.", alt: "The schedule: tasks from every project across several weeks" },
+      { id: "monitor", name: "See trouble early", text: "Late and blocked tasks, each person’s load and the health of every project, also full screen on the office TV.", alt: "Monitor: counts, project health and workload" },
+      { id: "ai", name: "Start from a rough plan", text: "Write a plan or paste meeting notes, and the assistant drafts tasks with dates and people. Nothing is added until you have reviewed it.", alt: "The assistant’s draft of tasks to review", only: "wide" },
+    ],
+    facts: [
+      ["Also has", "Sprints, time tracking, documents, request forms and guest access for clients"],
+      ["Connects to", "GitHub, GitLab, Bitbucket, calendars, email, WhatsApp and Telegram"],
+      ["Works on", "Phone, tablet and computer, in Malay and English"],
+      ["Built with", "TypeScript, Node.js, React and PostgreSQL"],
+    ],
+  },
+  {
+    slug: "alatpinjam",
+    name: "AlatPinjam",
+    lead: "Shows who has which tool, where it is and when it is due back.",
+    problem: "A drill leaves the store, goes to a site, then to another person, and nobody is sure who has it. With AlatPinjam, people scan the tool when they take it, pass it on or bring it back.",
+    meaning: "Alat pinjam is Malay for borrowed tools. The app is in Malay.",
+    cover: "alatpinjam-home",
+    screens: [
+      { id: "home", name: "Find it on the map", text: "Each person appears where they last scanned a tool. The late ones are marked, with a button to call or remind them.", alt: "AlatPinjam’s home page: people with tools, and what is late" },
+      { id: "item", name: "One page for each tool", text: "Who has it, since when, what for and where it belongs. A QR code, NFC tag or barcode opens it.", alt: "A hammer’s page: who has it and when it is due back" },
+      { id: "book", name: "Book it for later", text: "The week shows when each tool is free, so two people do not plan on the same one.", alt: "A week of bookings for each tool" },
+      { id: "service", name: "Keep it in working order", text: "Service comes due by date or by hours of use. A tool that is overdue can be held back until it is done.", alt: "Service: what is due now, soon and later, with the cost" },
+      { id: "audit", name: "Count the store", text: "Scan what is on the shelf, and it lists what is missing or in the wrong place.", alt: "Stock audit: choosing which place to count" },
+    ],
+    facts: [
+      ["Reminders", "In the app, by email and by WhatsApp"],
+      ["In the store", "A tablet counter with a PIN, and labels to print"],
+      ["To start", "Bring the tool list in from Excel"],
+      ["Built with", "Laravel, SQLite or MySQL, and OpenStreetMap"],
+    ],
+  },
+  {
+    slug: "bahagibil",
+    name: "BahagiBil",
+    lead: "Splits a restaurant bill from one photo.",
+    problem: "One person pays, then works out who had what, plus service charge and tax. With BahagiBil they take a photo of the receipt and send one link. Friends tap what they had, and nobody needs an app or an account.",
+    meaning: "Bahagi bil is Malay for split the bill.",
+    cover: "bahagibil-cover",
+    code: github("bahagibil"),
+    screens: [
+      { id: "check", name: "Check the receipt", text: "The items, service charge and tax are read from the photo, then compared with the printed total.", alt: "Checking the items that were read from a receipt", only: "phone" },
+      { id: "pick", name: "Tap what you had", text: "Everyone gets a colour. An item with two colours is shared by two people.", alt: "Friends’ colours on the items they picked", only: "phone" },
+      { id: "pay", name: "Pay your share", text: "Each person sees their amount and a DuitNow QR to pay from their own bank app.", alt: "One person’s share, with a QR code to pay", only: "phone" },
+    ],
+    facts: [
+      ["Correct to the sen", "All the shares together always equal the bill"],
+      ["Private", "No accounts, cookies or tracking, and bills are deleted after 30 days"],
+      ["Reading", "Done on its own server first. AI is only the backup"],
+      ["Built with", "Laravel, React, SQLite, Tesseract and Docker"],
+    ],
+  },
+  {
+    slug: "keepslip",
+    name: "Keepslip",
+    lead: "Keeps receipts, and reminds you before a warranty ends.",
+    problem: "The receipt has faded or gone missing by the time something breaks. With Keepslip you send a photo to your own Telegram bot. It keeps the photo, reads the shop, total and date, and asks you to check them.",
+    cover: "keepslip-cover",
+    code: github("keepslip"),
+    screens: [
+      { id: "check", name: "It never saves a guess", text: "What it read is shown beside the photo. You save it, or fix it first.", alt: "A receipt that was just read, with its photo", only: "phone" },
+      { id: "receipts", name: "Find it later", text: "Search by shop or by anything printed on the receipt, and see what is still under warranty.", alt: "A list of receipts by month", only: "phone" },
+      { id: "tax", name: "Ready for tax", text: "It suggests which receipts may count, applies the limits, and puts the list and photos in one file.", alt: "Receipts counted for tax in 2026", only: "phone" },
+    ],
+    facts: [
+      ["Reminders", "In Telegram, 30 days and 7 days before a warranty ends"],
+      ["Reads", "Receipts in many languages and any currency"],
+      ["Your data", "Kept on your own computer or server"],
+      ["Still new", "Everything here works, but keep your paper receipts for now"],
+      ["Built with", "Laravel, PostgreSQL, Telegram and Docker"],
+    ],
+  },
+];

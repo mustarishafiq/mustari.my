@@ -7,7 +7,8 @@ import { StepArt } from "@/components/step-art";
 import { SystemMap } from "@/components/system-map";
 import { education, languages, skills } from "@/content/background";
 import { career, highlights } from "@/content/career";
-import { caseStudy, categories, product } from "@/content/portfolio";
+import { caseStudy, categories } from "@/content/portfolio";
+import { products } from "@/content/products";
 import { person, site } from "@/content/site";
 
 const nav = [
@@ -74,6 +75,8 @@ const jsonLd = {
     },
   ],
 };
+
+const [sahut, ...others] = products;
 
 const mail = (subject: string) => `mailto:${site.email}?subject=${encodeURIComponent(subject)}`;
 
@@ -237,21 +240,36 @@ export default function Home() {
               </div>
             </div>
           </article>
-          <article id="sahut" className="scroll-mt-10 mt-20 grid gap-12 lg:mt-32 lg:grid-cols-[7fr_5fr] lg:items-center lg:gap-20">
+          <div id="products" className="mid mt-20 scroll-mt-10 lg:mt-32">
+            <h2 data-light>Products of my own</h2>
+            <p className="mt-5 max-w-[52ch] text-mist">These I designed and built myself, so I can show them. Open one to see inside.</p>
+          </div>
+          <article id="sahut" className="mt-12 grid scroll-mt-10 gap-12 lg:mt-16 lg:grid-cols-[7fr_5fr] lg:items-center lg:gap-20">
             <Link href="/sahut" className="shots" aria-label="See Sahut in detail">
               <Image src="/work/sahut-inbox.webp" alt="" width={1920} height={1200} />
               <Image src="/work/sahut-live-phone.webp" alt="" width={780} height={1600} />
             </Link>
             <div className="mid">
-              <Link href="/sahut" className="block"><h2 data-light className="!text-[clamp(1.6rem,1.2rem+1.8vw,2.75rem)]">{product.title}</h2></Link>
-              <p className="mt-4 text-mist">{product.meta}</p>
-              {product.text.map((text) => <p key={text} className="mt-5 max-w-[52ch] text-mist">{text}</p>)}
+              <h3 className="!text-3xl !leading-tight [font-stretch:114%] md:!text-4xl"><Link href="/sahut">{sahut.name}</Link></h3>
+              <p className="mt-3 text-lg md:text-xl">{sahut.lead}</p>
+              <p className="mt-5 max-w-[52ch] text-mist">{sahut.problem}</p>
               <div className="mid-row mt-7 flex flex-wrap items-center gap-x-7 gap-y-3">
                 <Link className="bg-white px-6 py-3 font-semibold text-navy hover:bg-blue" href="/sahut">See Sahut in detail</Link>
-                {site.sahutDemo && <a className="text-link" href={site.sahutDemo}>Try the demo</a>}
+                {sahut.demo && <a className="text-link" href={sahut.demo}>Try the demo</a>}
               </div>
             </div>
           </article>
+          <ul className="mt-16 grid gap-x-10 gap-y-14 md:grid-cols-2 lg:mt-24 lg:gap-x-14 lg:gap-y-20">
+            {others.map((p) => (
+              <li key={p.slug} id={p.slug} className="scroll-mt-10">
+                <Link href={`/${p.slug}`} className="work">
+                  <span className="work-shot"><Image src={`/work/${p.cover}.webp`} alt="" width={1600} height={1000} /></span>
+                  <h3 className="mt-5 !text-2xl [font-stretch:114%]">{p.name}</h3>
+                  <p className="mt-1.5 text-mist">{p.lead}</p>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div></section>
 
         <section id="experience" className="on-paper bg-paper text-navy">
