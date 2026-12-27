@@ -76,8 +76,6 @@ const jsonLd = {
   ],
 };
 
-const [sahut, ...others] = products;
-
 const mail = (subject: string) => `mailto:${site.email}?subject=${encodeURIComponent(subject)}`;
 
 export default function Home() {
@@ -244,28 +242,14 @@ export default function Home() {
             <h2 data-light>Products of my own</h2>
             <p className="mt-5 max-w-[52ch] text-mist">These I designed and built myself, so I can show them. Open one to see inside.</p>
           </div>
-          <article id="sahut" className="mt-12 grid scroll-mt-10 gap-12 lg:mt-16 lg:grid-cols-[7fr_5fr] lg:items-center lg:gap-20">
-            <Link href="/sahut" className="shots" aria-label="See Sahut in detail">
-              <Image src="/work/sahut-inbox.webp" alt="" width={1920} height={1200} />
-              <Image src="/work/sahut-live-phone.webp" alt="" width={780} height={1600} />
-            </Link>
-            <div className="mid">
-              <h3 className="!text-3xl !leading-tight [font-stretch:114%] md:!text-4xl"><Link href="/sahut">{sahut.name}</Link></h3>
-              <p className="mt-3 text-lg md:text-xl">{sahut.lead}</p>
-              <p className="mt-5 max-w-[52ch] text-mist">{sahut.problem}</p>
-              <div className="mid-row mt-7 flex flex-wrap items-center gap-x-7 gap-y-3">
-                <Link className="bg-white px-6 py-3 font-semibold text-navy hover:bg-blue" href="/sahut">See Sahut in detail</Link>
-                {sahut.demo && <a className="text-link" href={sahut.demo}>Try the demo</a>}
-              </div>
-            </div>
-          </article>
-          <ul className="mt-16 grid gap-x-10 gap-y-14 md:grid-cols-2 lg:mt-24 lg:gap-x-14 lg:gap-y-20">
-            {others.map((p) => (
+          <ul className="mt-12 grid gap-x-10 gap-y-16 md:grid-cols-2 lg:mt-16 lg:gap-x-14 lg:gap-y-20">
+            {products.map((p) => (
               <li key={p.slug} id={p.slug} className="scroll-mt-10">
                 <Link href={`/${p.slug}`} className="work">
                   <span className="work-shot"><Image src={`/work/${p.cover}.webp`} alt="" width={1600} height={1000} /></span>
                   <h3 className="mt-5 !text-2xl [font-stretch:114%]">{p.name}</h3>
                   <p className="mt-1.5 text-mist">{p.lead}</p>
+                  <span className="work-more"><span className="text-link">See details</span></span>
                 </Link>
               </li>
             ))}

@@ -34,7 +34,7 @@
   .text-link:hover { color: var(--color-blue); }
 
   .site-header { position: fixed; inset: 0 0 auto; z-index: 30; transition: background-color 0.3s; }
-  .site-header.solid { background: rgb(5 13 32 / 0.985); }
+  .site-header.solid { background: var(--color-navy-deep); }
 
   .site-header:has(details[open]) { background: var(--color-navy-deep); }
 
@@ -72,16 +72,9 @@
   .about::before { background: linear-gradient(270deg, rgb(5 13 32 / 0.9), rgb(5 13 32 / 0.68) 42%, transparent 68%); }
   .ask { position: relative; margin-top: 0.75rem; padding: 1.1rem 1.35rem; border-radius: 1.1rem 1.1rem 1.1rem 0; background: var(--color-royal); color: #fff; font-size: 1.25rem; font-weight: 500; line-height: 1.4; }
 
-  /* The phone stands in front of the computer, a little lower. */
-  .shots { display: block; position: relative; padding: 0 6% 9% 0; }
-  .shots img { display: block; width: 100%; height: auto; border-radius: clamp(0.5rem, 1.2vw, 0.9rem); }
-  .shots img + img { position: absolute; right: 0; bottom: 0; width: 25%; border-radius: clamp(0.6rem, 1.6vw, 1.3rem); box-shadow: 0 0 0 clamp(3px, 0.5vw, 6px) var(--color-navy-deep), 0 1.5rem 3rem rgb(5 13 32 / 0.55); }
-
-  a.shots img { transition: translate 0.35s cubic-bezier(0.3, 0.9, 0.3, 1); }
-  a.shots:hover img + img { translate: 0 -0.6rem; }
-
   /* A product's card. The whole card is the link. */
-  .work { display: block; }
+  .work { display: flex; height: 100%; flex-direction: column; }
+  .work-more { margin-top: auto; padding-top: 0.75rem; font-weight: 600; }
   .work-shot { display: block; overflow: hidden; border-radius: clamp(0.6rem, 1.2vw, 0.9rem); background: var(--color-steel); }
   .work-shot img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; transition: scale 0.6s cubic-bezier(0.3, 0.9, 0.3, 1); }
   .work:hover .work-shot img { scale: 1.035; }

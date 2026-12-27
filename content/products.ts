@@ -35,8 +35,8 @@ const github = (name: string) => `https://github.com/mustarishafiq/${name}`;
  * A new product also needs its own app/<slug>/page.tsx. One shared app/[product] page does not work here: its
  * file names have a $ in them, Cloudflare redirects those forever, and the page can open empty.
  *
- * My own products, so unlike the systems in portfolio.ts they can be named and shown. The first one gets
- * the big place.
+ * My own products, so unlike the systems in portfolio.ts they can be named and shown. The home page
+ * shows them in this order.
  */
 export const products: Product[] = [
   {
