@@ -62,4 +62,22 @@ export const product = {
     "A shop with several WhatsApp numbers answers its customers from several phones, and messages get missed. Sahut brings the numbers and the email together, so the team sees who is waiting, who is answering and what was promised.",
     "It has a live view of every conversation, tickets, customer notes and reports, in Malay and English. Built with Laravel and React.",
   ],
+  name: "Sahut",
+  /** The page at /sahut. */
+  lead: "One inbox for every WhatsApp number and mailbox a business has.",
+  meaning: "Sahut is Malay for answering when someone calls.",
+  screens: [
+    { id: "today", name: "Start with who is waiting", text: "The first page lists the customers without an answer, longest wait first. Take one, and the team knows it is yours.", alt: "Today: six customers waiting for an answer, with how long each has waited" },
+    { id: "inbox", name: "Answer from one place", text: "Every chat and email comes to the same inbox, and the reply goes out from the number the customer wrote to. The team can leave notes that the customer never sees.", alt: "The inbox: a conversation with a customer, with a team note between the messages" },
+    { id: "live", name: "Watch it as it happens", text: "The live page shows each conversation moving, who is answering and whose wait is getting long. It can fill a screen on the office wall.", alt: "Live: a card for each conversation, with a clock for how long the customer has waited" },
+    { id: "tickets", name: "Follow a problem to the end", text: "A complaint or a late delivery becomes a ticket with an owner and a priority. Rules can open one when a message has certain words.", alt: "Tickets, grouped by open, waiting and resolved" },
+    { id: "customer", name: "Remember the customer", text: "Their number, address, notes, labels and past tickets sit together, so whoever answers knows the history.", alt: "A customer’s page: their picture, details, notes and history" },
+    { id: "reports", name: "See how the team is doing", text: "How fast customers get an answer, when they write, what they need and who does the work.", alt: "Reports: answer time and message charts for the last seven days" },
+  ],
+  facts: [
+    ["Connects to", "WhatsApp numbers, the official WhatsApp API, Gmail, Microsoft 365 and other mailboxes"],
+    ["For the team", "Accounts by invitation, roles and two-step sign-in"],
+    ["Works on", "Phone, tablet and computer, in Malay and English, light and dark"],
+    ["Built with", "Laravel, React, TypeScript and Tailwind CSS"],
+  ],
 };

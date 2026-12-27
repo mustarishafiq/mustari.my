@@ -73,9 +73,19 @@
   .ask { position: relative; margin-top: 0.75rem; padding: 1.1rem 1.35rem; border-radius: 1.1rem 1.1rem 1.1rem 0; background: var(--color-royal); color: #fff; font-size: 1.25rem; font-weight: 500; line-height: 1.4; }
 
   /* The phone stands in front of the computer, a little lower. */
-  .shots { position: relative; padding: 0 6% 9% 0; }
+  .shots { display: block; position: relative; padding: 0 6% 9% 0; }
   .shots img { display: block; width: 100%; height: auto; border-radius: clamp(0.5rem, 1.2vw, 0.9rem); }
   .shots img + img { position: absolute; right: 0; bottom: 0; width: 25%; border-radius: clamp(0.6rem, 1.6vw, 1.3rem); box-shadow: 0 0 0 clamp(3px, 0.5vw, 6px) var(--color-navy-deep), 0 1.5rem 3rem rgb(5 13 32 / 0.55); }
+
+  a.shots img { transition: translate 0.35s cubic-bezier(0.3, 0.9, 0.3, 1); }
+  a.shots:hover img + img { translate: 0 -0.6rem; }
+
+  /* A screen of Sahut: the phone one on phones, where the wide one is too small to read. */
+  .screen img { display: block; width: 100%; height: auto; border-radius: clamp(0.6rem, 1.2vw, 0.9rem); }
+  @media (max-width: 47.99rem) {
+    .screen { max-width: 19rem; margin-inline: auto; }
+    .screen img { border-radius: 1.5rem; box-shadow: 0 0 0 5px var(--color-navy-deep), 0 0 0 6px var(--color-steel); }
+  }
 
   .highlights { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem 1.5rem; padding-block: 0.75rem 0.25rem; }
   .highlights > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; padding-left: 0.9rem; border-left: 3px solid var(--color-signal); }
@@ -201,6 +211,12 @@
 .motion .lit .handed { animation: handed 3s 1s ease-in-out infinite; }
 .motion .orbit { transform-origin: 320px 320px; animation: orbit 90s linear infinite; }
 .motion .deck-line::before { animation: cross 4.5s cubic-bezier(0.5, 0, 0.4, 1) infinite; }
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .screen { animation: arrive linear both; animation-timeline: view(); animation-range: entry 0% entry 55%; }
+  }
+}
+@keyframes arrive { from { opacity: 0.25; transform: translateY(3.5rem) scale(0.965); } to { opacity: 1; transform: none; } }
 @keyframes opening { from { clip-path: inset(-10% 100% -20% 0); } to { clip-path: inset(-10% -5% -20% 0); } }
 @keyframes sweep { 0%, 15% { background-position: 220% 0; } 70%, 100% { background-position: -120% 0; } }
 @keyframes ripple { from { opacity: 0.8; transform: none; } to { opacity: 0; transform: scale(3.1); } }
