@@ -57,7 +57,7 @@ export const caseStudy = {
 /** My own product, so unlike the systems above it can be named and shown. */
 export const product = {
   title: "Sahut, one inbox for every WhatsApp number and mailbox",
-  meta: "My own product, in development.",
+  meta: "My own product.",
   text: [
     "A shop with several WhatsApp numbers answers its customers from several phones, and messages get missed. Sahut brings the numbers and the email together, so the team sees who is waiting, who is answering and what was promised.",
     "It has a live view of every conversation, tickets, customer notes and reports, in Malay and English. Built with Laravel and React.",
