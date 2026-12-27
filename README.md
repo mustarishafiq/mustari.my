@@ -24,7 +24,7 @@ npm run check:launch   # lists what is still missing before going public
 
 | What | Where |
 | --- | --- |
-| Email, LinkedIn, WhatsApp, resume, portrait, launch switch | `content/site.json` |
+| Email, LinkedIn, WhatsApp, resume, portrait, Sahut demo link, launch switch | `content/site.json` |
 | Career history | `content/career.ts` |
 | Portfolio categories | `content/portfolio.ts` |
 | Skills and education | `content/background.ts` |

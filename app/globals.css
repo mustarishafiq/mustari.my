@@ -72,6 +72,11 @@
   .about::before { background: linear-gradient(270deg, rgb(5 13 32 / 0.9), rgb(5 13 32 / 0.68) 42%, transparent 68%); }
   .ask { position: relative; margin-top: 0.75rem; padding: 1.1rem 1.35rem; border-radius: 1.1rem 1.1rem 1.1rem 0; background: var(--color-royal); color: #fff; font-size: 1.25rem; font-weight: 500; line-height: 1.4; }
 
+  /* The phone stands in front of the computer, a little lower. */
+  .shots { position: relative; padding: 0 6% 9% 0; }
+  .shots img { display: block; width: 100%; height: auto; border-radius: clamp(0.5rem, 1.2vw, 0.9rem); }
+  .shots img + img { position: absolute; right: 0; bottom: 0; width: 25%; border-radius: clamp(0.6rem, 1.6vw, 1.3rem); box-shadow: 0 0 0 clamp(3px, 0.5vw, 6px) var(--color-navy-deep), 0 1.5rem 3rem rgb(5 13 32 / 0.55); }
+
   .highlights { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem 1.5rem; padding-block: 0.75rem 0.25rem; }
   .highlights > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; padding-left: 0.9rem; border-left: 3px solid var(--color-signal); }
   .highlights dd { color: #fff; font-size: 1.75rem; font-weight: 600; font-stretch: 116%; line-height: 1.15; letter-spacing: -0.02em; }

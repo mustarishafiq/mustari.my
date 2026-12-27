@@ -6,7 +6,7 @@ import { StepArt } from "@/components/step-art";
 import { SystemMap } from "@/components/system-map";
 import { education, languages, skills } from "@/content/background";
 import { career, highlights } from "@/content/career";
-import { caseStudy, categories } from "@/content/portfolio";
+import { caseStudy, categories, product } from "@/content/portfolio";
 import { person, site } from "@/content/site";
 
 const nav = [
@@ -234,6 +234,19 @@ export default function Home() {
                   </div>
                 ))}
               </div>
+            </div>
+          </article>
+          <article id="sahut" className="mt-20 grid gap-12 lg:mt-32 lg:grid-cols-[7fr_5fr] lg:items-center lg:gap-20">
+            <figure className="shots">
+              <Image src="/work/sahut-inbox.webp" alt="Sahut on a computer: the inbox beside a conversation with a customer and their details" width={1920} height={1200} />
+              <Image src="/work/sahut-live.webp" alt="Sahut on a phone: the customers waiting for an answer now" width={780} height={1600} />
+              <figcaption className="sr-only">The customers shown are made up.</figcaption>
+            </figure>
+            <div className="mid">
+              <h2 data-light className="!text-[clamp(1.6rem,1.2rem+1.8vw,2.75rem)]">{product.title}</h2>
+              <p className="mt-4 text-mist">{product.meta}</p>
+              {product.text.map((text) => <p key={text} className="mt-5 max-w-[52ch] text-mist">{text}</p>)}
+              {site.sahutDemo && <p className="mt-6"><a className="inline-flex min-h-12 items-center bg-white px-6 font-semibold text-navy hover:bg-blue" href={site.sahutDemo}>Try the demo</a></p>}
             </div>
           </article>
         </div></section>

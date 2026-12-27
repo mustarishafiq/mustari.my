@@ -14,6 +14,8 @@ type Site = {
   resume: string | null;
   /** Path under /public, e.g. "/mustari-shafiq-cutout.webp". Hidden while null. */
   portrait: string | null;
+  /** Address of the public Sahut demo, ending in /demo. The button is hidden while null. */
+  sahutDemo: string | null;
 };
 
 export const site: Site = raw;
