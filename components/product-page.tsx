@@ -5,18 +5,10 @@ import { Mark, Wordmark } from "@/components/brand";
 import { products, type Product, type Screen } from "@/content/products";
 import { person, site } from "@/content/site";
 
-type Props = { params: Promise<{ product: string }> };
+const find = (slug: string) => products.find((p) => p.slug === slug)!;
 
-export const dynamicParams = false;
-export const generateStaticParams = () => products.map((p) => ({ product: p.slug }));
-
-const find = async ({ params }: Props) => {
-  const { product } = await params;
-  return products.find((p) => p.slug === product)!;
-};
-
-export async function generateMetadata(props: Props): Promise<Metadata> {
-  const p = await find(props);
+export function productMetadata(slug: string): Metadata {
+  const p = find(slug);
   const title = `${p.name}, by ${person.name}`;
   const images = [{ url: `/work/${p.slug}-share.jpg`, width: 1200, height: 630, alt: `${p.name} on screen` }];
   return {
@@ -61,8 +53,8 @@ function Screens({ p }: { p: Product }) {
   );
 }
 
-export default async function ProductPage(props: Props) {
-  const p = await find(props);
+export function ProductPage({ slug }: { slug: string }) {
+  const p = find(slug);
   const next = products[(products.indexOf(p) + 1) % products.length];
   return (
     <>
