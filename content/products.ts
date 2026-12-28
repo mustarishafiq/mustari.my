@@ -24,8 +24,10 @@ export type Product = {
   cover: string;
   screens: Screen[];
   facts: [string, string][];
-  /** Shown as a link where the code is open source. */
+  /** Shown as a link where the code is public. */
   code?: string;
+  /** The code can be read on GitHub, but has no open source licence. */
+  proprietary?: boolean;
   demo?: string | null;
 };
 
@@ -47,6 +49,8 @@ export const products: Product[] = [
     meaning: "Sahut is Malay for answering when someone calls.",
     cover: "sahut-inbox",
     demo: site.sahutDemo,
+    code: github("sahut"),
+    proprietary: true,
     screens: [
       { id: "today", name: "Start with who is waiting", text: "The first page lists the customers without an answer, longest wait first. Take one, and the team knows it is yours.", alt: "Today: six customers waiting for an answer, with how long each has waited" },
       { id: "inbox", name: "Answer from one place", text: "Every chat and email comes to the same inbox, and the reply goes out from the number the customer wrote to. The team can leave notes that the customer never sees.", alt: "The inbox: a conversation with a customer, with a team note between the messages" },

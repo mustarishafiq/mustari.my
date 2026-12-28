@@ -56,6 +56,7 @@ function Screens({ p }: { p: Product }) {
 export function ProductPage({ slug }: { slug: string }) {
   const p = find(slug);
   const next = products[(products.indexOf(p) + 1) % products.length];
+  const openSource = Boolean(p.code) && !p.proprietary;
   return (
     <>
       <header className="site-header solid">
@@ -100,13 +101,14 @@ export function ProductPage({ slug }: { slug: string }) {
         </section>
 
         <section className="wrap band mid">
-          <h2>{p.code ? `${p.name} is open source.` : "Want this for your business?"}</h2>
+          <h2>{openSource ? `${p.name} is open source.` : "Want this for your business?"}</h2>
           <p className="mt-5 max-w-[48ch] text-lg text-mist">
-            {p.code ? "The code and the steps to run it are on GitHub. For help setting it up, or a change to fit your work, write to me." : "Tell me how your team works today, and I will tell you whether it fits."}
+            {openSource ? "The code and the steps to run it are on GitHub. For help setting it up, or a change to fit your work, write to me." : "Tell me how your team works today, and I will tell you whether it fits."}{p.code && p.proprietary && " You can also read the code on GitHub."}
           </p>
           <div className="mid-row mt-8 flex flex-wrap items-center gap-x-7 gap-y-4">
-            {p.code && <a href={p.code} className="bg-white px-6 py-3 font-semibold text-navy hover:bg-blue">See it on GitHub</a>}
-            <a href={`mailto:${site.email}?subject=${encodeURIComponent(p.name)}`} className={p.code ? "text-link" : "bg-white px-6 py-3 font-semibold text-navy hover:bg-blue"}>Email me about {p.name}</a>
+            {openSource && <a href={p.code} className="bg-white px-6 py-3 font-semibold text-navy hover:bg-blue">See it on GitHub</a>}
+            <a href={`mailto:${site.email}?subject=${encodeURIComponent(p.name)}`} className={openSource ? "text-link" : "bg-white px-6 py-3 font-semibold text-navy hover:bg-blue"}>Email me about {p.name}</a>
+            {p.code && !openSource && <a className="text-link" href={p.code}>See it on GitHub</a>}
             {site.whatsapp && <a className="text-link" href={site.whatsapp}>WhatsApp</a>}
           </div>
         </section>
