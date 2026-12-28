@@ -112,6 +112,7 @@ export const products: Product[] = [
     problem: "Project tools are often made for software teams, so marketing, finance and HR go back to spreadsheets. Selaras starts from a template for each kind of team, and they can change the statuses, fields and approvals without code.",
     meaning: "Selaras is Malay for in step with each other.",
     cover: "selaras-board",
+    code: github("selaras"),
     screens: [
       { id: "board", name: "Move the work along", text: "Drag a card when its status changes, or change it from your phone. The same tasks can be seen as a list, a timeline, a sprint or a report.", alt: "A project board with cards grouped by status" },
       { id: "work", name: "Open it and know what to do", text: "My work shows what is late, what is due and what waits for your approval, from every project.", alt: "My work: late tasks, approvals and the coming days" },
