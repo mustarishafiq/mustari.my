@@ -133,6 +133,7 @@ export const products: Product[] = [
     problem: "A drill leaves the store, goes to a site, then to another person, and nobody is sure who has it. With AlatPinjam, people scan the tool when they take it, pass it on or bring it back.",
     meaning: "Alat pinjam is Malay for borrowed tools. The app works in English and Malay.",
     cover: "alatpinjam-home",
+    code: github("alatpinjam"),
     screens: [
       { id: "home", name: "See what is out", text: "The first page counts the tools on loan and puts the late one on top, with a button to call or remind the person. The map shows where each person last scanned a tool.", alt: "AlatPinjam’s home page: six tools out and one late, with the people who have them on a map" },
       { id: "item", name: "One page for each tool", text: "Who has it, since when, what for and where it belongs. A QR code, NFC tag or barcode opens it.", alt: "A hammer’s page: who has it, when it is due back and where it is on the map" },
