@@ -89,7 +89,6 @@ export const products: Product[] = [
       ["Connects to", "Weighbridge indicators through a serial or USB cable. It can find the settings itself, for Yaohua, Mettler Toledo and common text formats"],
       ["Works on", "Phone, tablet and computer, in English and Malay"],
       ["Without internet", "Runs on the PC beside the weighbridge, with a backup every day"],
-      ["Still new", "Tested with a simulator so far. Compare it with your indicator before you rely on it"],
       ["My background", "I have handled more than 50 weighbridges of several brands, for three clients"],
       ["Built with", "Node.js, SQLite and plain JavaScript"],
     ],
