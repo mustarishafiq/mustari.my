@@ -76,7 +76,6 @@ export const products: Product[] = [
     meaning: "Dock is where the lorry stops, and net is the weight of the goods.",
     cover: "docknet-weigh",
     code: github("docknet"),
-    proprietary: true,
     video: "DockNet weighing one lorry in with its load, then out again empty, and showing the net weight on the ticket",
     screens: [
       { id: "weigh", name: "Green means it is ready", text: "The screen is yellow while the weight still moves and green once it is steady. Only then can it be saved, and each lorry has to leave before the next weight.", alt: "The weighing page: a stable 32,450 kg with a lorry on the weighbridge" },
