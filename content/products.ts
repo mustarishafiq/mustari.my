@@ -29,6 +29,8 @@ export type Product = {
   /** The code can be read on GitHub, but has no open source licence. */
   proprietary?: boolean;
   demo?: string | null;
+  /** What the short recording shows, when there is one: public/work/<slug>-demo.mp4 and <slug>-demo-phone.mp4. */
+  video?: string;
 };
 
 const github = (name: string) => `https://github.com/mustarishafiq/${name}`;
@@ -64,6 +66,33 @@ export const products: Product[] = [
       ["For the team", "Accounts by invitation, roles and two-step sign-in"],
       ["Works on", "Phone, tablet and computer, in Malay and English, light and dark"],
       ["Built with", "Laravel, React, TypeScript and Tailwind CSS"],
+    ],
+  },
+  {
+    slug: "docknet",
+    name: "DockNet",
+    lead: "Weighs lorries in and out, and works out what the goods weigh.",
+    problem: "At a weighbridge, someone reads the number off the indicator, writes it down and subtracts the empty lorry later. Containers make it harder, because one lorry leaves them and another picks them up. DockNet reads the indicator, waits until the weight is steady, saves it and does the sums.",
+    meaning: "Dock is where the lorry stops, and net is the weight of the goods.",
+    cover: "docknet-weigh",
+    code: github("docknet"),
+    proprietary: true,
+    video: "DockNet weighing one lorry in with its load, then out again empty, and showing the net weight on the ticket",
+    screens: [
+      { id: "weigh", name: "Green means it is ready", text: "The screen is yellow while the weight still moves and green once it is steady. Only then can it be saved, and each lorry has to leave before the next weight.", alt: "The weighing page: a stable 32,450 kg with a lorry on the weighbridge" },
+      { id: "trailer", name: "Weigh a container on its own", text: "Say what is on the lorry each time it is weighed. From the differences, DockNet works out the prime mover, the container and the goods inside.", alt: "A container lorry being weighed, with 17,400 kg of goods" },
+      { id: "yard", name: "Know what is in the yard", text: "A container or chassis left behind stays in the list, empty or loaded, until any lorry takes it away.", alt: "The yard: containers and a chassis, each with its weight and when it came in" },
+      { id: "ticket", name: "Keep a ticket for every visit", text: "Each weighing has its time and operator, and the slip can be printed. A weight typed in by hand is always marked.", alt: "A ticket with two weighings and the weight of the goods in the container" },
+      { id: "drivers", name: "Take the driver off the weight", text: "Drivers are weighed every week. If another driver takes the lorry out, the difference does not end up in the goods.", alt: "Drivers with their latest weight, and who is due to be weighed" },
+      { id: "summary", name: "See the tonnes", text: "What was received and sent out each day, by product and by company.", alt: "Summary: tonnes received and dispatched for the last 14 days" },
+    ],
+    facts: [
+      ["Connects to", "Weighbridge indicators through a serial or USB cable. It can find the settings itself, for Yaohua, Mettler Toledo and common text formats"],
+      ["Works on", "Phone, tablet and computer, in English and Malay"],
+      ["Without internet", "Runs on the PC beside the weighbridge, with a backup every day"],
+      ["Still new", "Tested with a simulator so far. Compare it with your indicator before you rely on it"],
+      ["My background", "I have handled more than 50 weighbridges of several brands, for three clients"],
+      ["Built with", "Node.js, SQLite and plain JavaScript"],
     ],
   },
   {

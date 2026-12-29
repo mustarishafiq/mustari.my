@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { Mark, Wordmark } from "@/components/brand";
+import { DemoVideo } from "@/components/demo-video";
 import { products, type Product, type Screen } from "@/content/products";
 import { person, site } from "@/content/site";
 
@@ -83,6 +84,8 @@ export function ProductPage({ slug }: { slug: string }) {
             </div>
           </div>
         </div>
+
+        {p.video && <div className="wrap pb-24 lg:pb-36"><DemoVideo slug={p.slug} label={p.video} /></div>}
 
         <Screens p={p} />
 

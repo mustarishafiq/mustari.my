@@ -2,12 +2,13 @@ import Image from "next/image";
 import Link from "next/link";
 import { Mark, Wordmark } from "@/components/brand";
 import { DrawnBridge } from "@/components/bridge";
+import { DemoVideo } from "@/components/demo-video";
 import { SiteMotion } from "@/components/site-motion";
 import { StepArt } from "@/components/step-art";
 import { SystemMap } from "@/components/system-map";
 import { education, languages, skills } from "@/content/background";
 import { career, highlights } from "@/content/career";
-import { caseStudy, categories } from "@/content/portfolio";
+import { caseStudy, categories, weighbridges } from "@/content/portfolio";
 import { products } from "@/content/products";
 import { person, site } from "@/content/site";
 
@@ -237,6 +238,15 @@ export default function Home() {
                 ))}
               </div>
             </div>
+          </article>
+          <article id="weighbridges" className="mt-20 grid scroll-mt-10 gap-8 lg:mt-32 lg:grid-cols-[5fr_8fr] lg:items-center lg:gap-14">
+            <div className="mid">
+              <h2 data-light className="!text-[clamp(1.6rem,1.2rem+1.8vw,2.75rem)]">{weighbridges.title}</h2>
+              <p className="mt-4 text-mist">{weighbridges.text}</p>
+              <p className="mt-4 text-mist">{weighbridges.own}</p>
+              <p className="mt-5"><Link className="text-link" href="/docknet">See DockNet</Link></p>
+            </div>
+            <DemoVideo slug="docknet" label={products.find((p) => p.slug === "docknet")!.video!} phone={false} />
           </article>
           <div id="products" className="mid mt-20 scroll-mt-10 lg:mt-32">
             <h2 data-light>Products of my own</h2>

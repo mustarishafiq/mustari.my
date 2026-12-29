@@ -89,6 +89,8 @@
     .screen:not(.screen-wide) img { border-radius: 1.5rem; box-shadow: 0 0 0 5px var(--color-navy-deep), 0 0 0 6px var(--color-steel); }
   }
 
+  .demo-video { display: block; width: 100%; aspect-ratio: 16 / 10; border-radius: clamp(0.6rem, 1.2vw, 0.9rem); background: var(--color-steel); }
+  @media (max-width: 47.99rem) { .demo-video-phone { aspect-ratio: 39 / 80; max-width: 19rem; margin-inline: auto; border-radius: 1.5rem; box-shadow: 0 0 0 5px var(--color-navy-deep), 0 0 0 6px var(--color-steel); } }
   .screen-phone { max-width: 19rem; margin-inline: auto; }
   .screen-phone img { aspect-ratio: 39 / 78; object-fit: cover; object-position: top; border-radius: 1.5rem; box-shadow: 0 0 0 5px var(--color-navy-deep), 0 0 0 6px var(--color-steel); }
 

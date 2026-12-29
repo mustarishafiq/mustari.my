@@ -33,6 +33,13 @@ export const categories: Category[] = [
   { name: "Other Business Applications", summary: "Applications for needs that fall outside the categories above.", icon: LayoutGrid, contributions: [] },
 ];
 
+// Weighbridge work for clients, beside the recording of DockNet. Keep client names out of it.
+export const weighbridges = {
+  title: "More than 50 weighbridges, for three clients",
+  text: "I have handled weighbridge systems for three clients, with more than 50 weighbridges between them and equipment from several brands.",
+  own: "DockNet is a weighbridge system of my own. Here it weighs one lorry in and out.",
+};
+
 // Anonymised. Keep system names, staff names and customer data out of it.
 export const caseStudy = {
   title: "Getting answers from business systems in plain language",
