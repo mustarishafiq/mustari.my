@@ -53,6 +53,7 @@ export const products: Product[] = [
     demo: site.sahutDemo,
     code: github("sahut"),
     proprietary: true,
+    video: "Sahut answering a waiting customer, who writes back, then showing every conversation on the live page",
     screens: [
       { id: "today", name: "Start with who is waiting", text: "The first page lists the customers without an answer, longest wait first. Take one, and the team knows it is yours.", alt: "Today: six customers waiting for an answer, with how long each has waited" },
       { id: "inbox", name: "Answer from one place", text: "Every chat and email comes to the same inbox, and the reply goes out from the number the customer wrote to. The team can leave notes that the customer never sees.", alt: "The inbox: a conversation with a customer, with a team note between the messages" },
@@ -117,6 +118,7 @@ export const products: Product[] = [
     meaning: "Padan is Malay for match.",
     cover: "padanbank-dashboard",
     code: github("padanbank"),
+    video: "PadanBank confirming 27 certain matches together, then one more after showing why it was suggested",
     screens: [
       { id: "dashboard", name: "See where the money stands", text: "Every payment flows into a status: confirmed, certain, to review or no match. Below it are weekly income, unpaid invoices and who owes the most.", alt: "PadanBank’s dashboard: money in, drawn as lines that flow to each status" },
       { id: "review", name: "Decide one row at a time", text: "The bank line is on the left, the suggested invoice on the right, and the score between them. Certain matches can be confirmed together.", alt: "The review list: payments beside the invoices they may belong to" },
@@ -138,6 +140,7 @@ export const products: Product[] = [
     problem: "Many systems have an API but cannot be used from Claude, ChatGPT or Cursor. MCP Gateway sits in between. Import the API once, choose what the AI may use, and get one address that works in any compatible app. The original system does not change.",
     cover: "mcp-gateway-systems",
     code: github("mcp-gateway"),
+    video: "MCP Gateway connecting an HR system in three steps, then showing AI apps calling each system live",
     screens: [
       { id: "systems", name: "See what is plugged in", text: "Systems on one side, AI apps on the other, and each call moving between them as it happens.", alt: "The live map: four systems joined to AI apps through the gateway" },
       { id: "add", name: "Add a system in three steps", text: "Bring an OpenAPI, Swagger or Postman file, or paste a cURL command. Then pick the endpoints. Anything that changes data stays off until an admin turns it on.", alt: "Choosing endpoints while adding a system", only: "wide" },
@@ -160,6 +163,7 @@ export const products: Product[] = [
     meaning: "Selaras is Malay for in step with each other.",
     cover: "selaras-board",
     code: github("selaras"),
+    video: "Selaras approving a request, opening a task, and showing the timeline and the monitor page",
     screens: [
       { id: "board", name: "Move the work along", text: "Drag a card when its status changes, or change it from your phone. The same tasks can be seen as a list, a timeline, a sprint or a report.", alt: "A project board with cards grouped by status" },
       { id: "work", name: "Open it and know what to do", text: "My work shows what is late, what is due and what waits for your approval, from every project.", alt: "My work: late tasks, approvals and the coming days" },
@@ -182,6 +186,7 @@ export const products: Product[] = [
     meaning: "Alat pinjam is Malay for borrowed tools. The app works in English and Malay.",
     cover: "alatpinjam-home",
     code: github("alatpinjam"),
+    video: "AlatPinjam lending a hammer to a site, then showing it on the map and in the activity feed",
     screens: [
       { id: "home", name: "See what is out", text: "The first page counts the tools on loan and puts the late one on top, with a button to call or remind the person. The map shows where each person last scanned a tool.", alt: "AlatPinjam’s home page: six tools out and one late, with the people who have them on a map" },
       { id: "item", name: "One page for each tool", text: "Who has it, since when, what for and where it belongs. A QR code, NFC tag or barcode opens it.", alt: "A hammer’s page: who has it, when it is due back and where it is on the map" },
@@ -206,6 +211,7 @@ export const products: Product[] = [
     meaning: "Bahagi bil is Malay for split the bill.",
     cover: "bahagibil-cover",
     code: github("bahagibil"),
+    video: "BahagiBil turning a receipt into a shared bill, where three friends tap what they had",
     screens: [
       { id: "check", name: "Check the receipt", text: "The items, service charge and tax are read from the photo, then compared with the printed total.", alt: "Checking the items that were read from a receipt", only: "phone" },
       { id: "pick", name: "Tap what you had", text: "Everyone gets a colour. An item with two colours is shared by two people.", alt: "Friends’ colours on the items they picked", only: "phone" },
@@ -225,6 +231,7 @@ export const products: Product[] = [
     problem: "The receipt has faded or gone missing by the time something breaks. With Keepslip you send a photo to your own Telegram bot. It keeps the photo, reads the shop, total and date, and asks you to check them.",
     cover: "keepslip-cover",
     code: github("keepslip"),
+    video: "Keepslip reading a receipt from its photo, adding a two-year warranty, and listing it with the others",
     screens: [
       { id: "check", name: "It never saves a guess", text: "What it read is shown beside the photo. You save it, or fix it first.", alt: "A receipt that was just read, with its photo", only: "phone" },
       { id: "receipts", name: "Find it later", text: "Search by shop or by anything printed on the receipt, and see what is still under warranty.", alt: "A list of receipts by month", only: "phone" },
