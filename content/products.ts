@@ -132,6 +132,7 @@ export const products: Product[] = [
     lead: "Every order from every channel, from new to delivered.",
     problem: "An online seller gets orders from WhatsApp, Facebook, a website and three marketplaces, each with its own list. Stock is counted by hand, and it is easy to sell what is no longer there. Orderia puts the orders, stock, packing and parcels in one place.",
     cover: "orderia-dashboard",
+    phoneCover: "orderia-counter-phone",
     code: github("orderia"),
     proprietary: true,
     video: "Orderia taking a new WhatsApp order, then scanning its label and each product until the parcel is packed",
