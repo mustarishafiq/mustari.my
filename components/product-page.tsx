@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Mark, Wordmark } from "@/components/brand";
 import { DemoVideo } from "@/components/demo-video";
+import { Device } from "@/components/device";
 import { products, type Product, type Screen } from "@/content/products";
 import { person, site } from "@/content/site";
 
@@ -24,14 +25,18 @@ export function productMetadata(slug: string): Metadata {
 function Shot({ slug, s, first }: { slug: string; s: Screen; first: boolean }) {
   const [width, height] = s.size ?? [1920, 1200];
   const loading = first ? "eager" : "lazy";
-  if (s.only === "wide") return <div className="screen screen-wide"><Image src={`/work/${slug}-${s.id}.webp`} alt={s.alt} width={width} height={height} loading={loading} /></div>;
+  if (s.only === "wide") return <div className="screen"><Device kind={s.tv ? "tv" : "tablet"}><Image src={`/work/${slug}-${s.id}.webp`} alt={s.alt} width={width} height={height} loading={loading} /></Device></div>;
   const phone = <Image src={`/work/${slug}-${s.id}-phone.webp`} alt={s.alt} width={780} height={1600} loading={loading} />;
-  if (s.only === "phone") return <div className="screen screen-phone">{phone}</div>;
+  if (s.only === "phone") return <div className="screen screen-phone"><Device kind="phone">{phone}</Device></div>;
   return (
-    <picture className="screen">
-      <source media="(min-width: 48rem)" srcSet={`/work/${slug}-${s.id}.webp`} width={width} height={height} />
-      {phone}
-    </picture>
+    <div className="screen">
+      <Device kind="tablet" className="device-swap">
+        <picture>
+          <source media="(min-width: 48rem)" srcSet={`/work/${slug}-${s.id}.webp`} width={width} height={height} />
+          {phone}
+        </picture>
+      </Device>
+    </div>
   );
 }
 
@@ -80,12 +85,18 @@ export function ProductPage({ slug }: { slug: string }) {
             <div className="text-mist">
               <p className="max-w-[52ch] max-md:mx-auto">{p.problem}</p>
               {p.meaning && <p className="mt-4">{p.meaning}</p>}
+              {p.background && <p className="mt-4 max-w-[52ch] text-white max-md:mx-auto">{p.background}</p>}
               {p.demo && <p className="mt-6"><a className="inline-flex min-h-12 items-center bg-white px-6 font-semibold text-navy hover:bg-blue" href={p.demo}>Try the demo</a></p>}
             </div>
           </div>
         </div>
 
-        {p.video && <div className="wrap pb-24 lg:pb-36"><DemoVideo slug={p.slug} label={p.video} /></div>}
+        {p.video && (
+          <div className="wrap demo pb-24 lg:pb-36">
+            <Device kind="laptop"><DemoVideo file={`${p.slug}-demo`} label={`${p.video}, on a laptop`} /></Device>
+            <Device kind="phone"><DemoVideo file={`${p.slug}-demo-phone`} label={`${p.video}, on a phone`} /></Device>
+          </div>
+        )}
 
         <Screens p={p} />
 

@@ -10,6 +10,8 @@ export type Screen = {
   only?: "wide" | "phone";
   /** The wide picture's size, when it is not 1920 x 1200. */
   size?: [number, number];
+  /** Made for a screen on a wall, so it is shown on one. */
+  tv?: boolean;
 };
 
 export type Product = {
@@ -20,8 +22,12 @@ export type Product = {
   lead: string;
   problem: string;
   meaning?: string;
-  /** Picture on the home page's card, 1920 x 1200 or 1600 x 1000. */
+  /** Work I did before that led to it. Keep client names out of it. */
+  background?: string;
+  /** Picture on the laptop on the home page's card, 1920 x 1200 or 1600 x 1000. */
   cover: string;
+  /** Picture on the phone beside it, when it is not <cover>-phone. */
+  phoneCover?: string;
   screens: Screen[];
   facts: [string, string][];
   /** Shown as a link where the code is public. */
@@ -75,6 +81,7 @@ export const products: Product[] = [
     lead: "Weighs lorries in and out, and works out what the goods weigh.",
     problem: "At a weighbridge, someone reads the number off the indicator, writes it down and subtracts the empty lorry later. Containers make it harder, because one lorry leaves them and another picks them up. DockNet reads the indicator, waits until the weight is steady, saves it and does the sums.",
     meaning: "Dock is where the lorry stops, and net is the weight of the goods.",
+    background: "It comes from experience: I have handled more than 50 weighbridges of several brands, for three clients.",
     cover: "docknet-weigh",
     code: github("docknet"),
     video: "DockNet weighing one lorry in with its load, then out again empty, and showing the net weight on the ticket",
@@ -87,7 +94,7 @@ export const products: Product[] = [
       { id: "deduct", name: "Take off moisture and dirt", text: "Deduct a percentage, a number of kilograms, or both. The ticket keeps the weight before and after, and the reason.", alt: "A ticket with 743 kg taken off for moisture and packaging, leaving 19,377 kg" },
       { id: "correct", name: "Fix a mistake without hiding it", text: "A wrong plate, company or product can be corrected, but the weights cannot. The ticket keeps the old values, with who changed them and why.", alt: "A corrected ticket: the company and product before and after, with the person and the reason" },
       { id: "queue", name: "Call lorries in order", text: "Lorries can book a time, then wait for their number. Each time slot takes only as many as you allow.", alt: "The queue: three lorries waiting with their numbers, and the time slots for today" },
-      { id: "display", name: "Tell the driver what to do", text: "A screen outside shows the plate, the weight and one instruction, and who comes in next. DockNet can also switch the lights and open the barrier.", alt: "The outdoor screen: plate KEF7093, 32,450 kg, stay still, and the next lorries in the queue", only: "wide" },
+      { id: "display", name: "Tell the driver what to do", text: "A screen outside shows the plate, the weight and one instruction, and who comes in next. DockNet can also switch the lights and open the barrier.", alt: "The outdoor screen: plate KEF7093, 32,450 kg, stay still, and the next lorries in the queue", only: "wide", tv: true },
       { id: "orders", name: "Follow each order to the last tonne", text: "Link a lorry to a purchase or delivery order. DockNet shows what has arrived, what is left, and when a load differs from the weight on the paper.", alt: "Three orders, each with the tonnes delivered and the balance" },
       { id: "invoices", name: "Turn tickets into an invoice", text: "Set a price per tonne, pick the company, and the loads are added up with tax. Send it as a PDF by email or WhatsApp.", alt: "Choosing the loads for an invoice, with the price of each one and the total with tax" },
       { id: "payments", name: "Take payment in parts", text: "Record each payment as it comes in, by bank transfer, cash or cheque. Every one has its own receipt, and the invoice shows what is left.", alt: "An invoice with a bank transfer and a cheque already paid, and the balance still owed" },
@@ -110,7 +117,6 @@ export const products: Product[] = [
       ["Without internet", "Runs on the PC beside the weighbridge. A daily backup stays on the PC. The records and camera pictures can also be copied to another drive or the cloud"],
       ["Other systems", "An API and webhooks, for accounting or your own software"],
       ["For the admin", "A history of every weighing, correction and settings change, with the person who did it"],
-      ["My background", "I have handled more than 50 weighbridges of several brands, for three clients"],
       ["Built with", "Node.js, SQLite and plain JavaScript"],
     ],
   },
@@ -150,7 +156,7 @@ export const products: Product[] = [
       { id: "add", name: "Add a system in three steps", text: "Bring an OpenAPI, Swagger or Postman file, or paste a cURL command. Then pick the endpoints. Anything that changes data stays off until an admin turns it on.", alt: "Choosing endpoints while adding a system", only: "wide" },
       { id: "test", name: "Try a tool before the AI does", text: "Run it from the dashboard and see the exact answer. The gateway adds the system’s password itself, and the AI never sees it.", alt: "Testing a tool and reading its answer" },
       { id: "log", name: "Know what was called", text: "Every call is recorded, with the success rate and the most used tools for the last 24 hours.", alt: "The call log with a chart, the success rate and the most used tools", only: "wide" },
-      { id: "tv", name: "Put it on the wall", text: "A full-screen display for the office TV shows the day at a glance.", alt: "The TV display: a clock of the last 24 hours of calls", only: "wide", size: [1280, 720] },
+      { id: "tv", name: "Put it on the wall", text: "A full-screen display for the office TV shows the day at a glance.", alt: "The TV display: a clock of the last 24 hours of calls", only: "wide", size: [1280, 720], tv: true },
     ],
     facts: [
       ["Access", "Set per person and per system, with reading and writing kept separate"],
@@ -213,7 +219,8 @@ export const products: Product[] = [
     lead: "Splits a restaurant bill from one photo.",
     problem: "One person pays, then works out who had what, plus service charge and tax. With BahagiBil they take a photo of the receipt and send one link. Friends tap what they had, and nobody needs an app or an account.",
     meaning: "Bahagi bil is Malay for split the bill.",
-    cover: "bahagibil-cover",
+    cover: "bahagibil-demo",
+    phoneCover: "bahagibil-pick-phone",
     code: github("bahagibil"),
     video: "BahagiBil turning a receipt into a shared bill, where three friends tap what they had",
     screens: [
@@ -233,7 +240,8 @@ export const products: Product[] = [
     name: "Keepslip",
     lead: "Keeps receipts, and reminds you before a warranty ends.",
     problem: "The receipt has faded or gone missing by the time something breaks. With Keepslip you send a photo to your own Telegram bot. It keeps the photo, reads the shop, total and date, and asks you to check them.",
-    cover: "keepslip-cover",
+    cover: "keepslip-demo",
+    phoneCover: "keepslip-receipts-phone",
     code: github("keepslip"),
     video: "Keepslip reading a receipt from its photo, adding a two-year warranty, and listing it with the others",
     screens: [

@@ -26,10 +26,11 @@ npm run check:launch   # lists what is still missing before going public
 | --- | --- |
 | Email, LinkedIn, WhatsApp, resume, portrait, Sahut demo link, launch switch | `content/site.json` |
 | Career history | `content/career.ts` |
-| Portfolio categories, weighbridge work, case study | `content/portfolio.ts` |
+| Portfolio categories, case study | `content/portfolio.ts` |
 | Products: words, screens, links | `content/products.ts` |
 | Products: pictures | `public/work/` (names start with the product's address) |
 | Products: short recording | `video` in `content/products.ts`, files `public/work/<product>-demo*`, shown by `components/demo-video.tsx` |
+| Laptop, tablet, phone and TV frames | `components/device.tsx`, styles in `app/globals.css` |
 | Products: page layout | `components/product-page.tsx`, opened by `app/<product>/page.tsx` |
 | Skills and education | `content/background.ts` |
 | Everything else on the page | `app/page.tsx` |

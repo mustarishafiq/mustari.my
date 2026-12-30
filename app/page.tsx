@@ -2,13 +2,13 @@ import Image from "next/image";
 import Link from "next/link";
 import { Mark, Wordmark } from "@/components/brand";
 import { DrawnBridge } from "@/components/bridge";
-import { DemoVideo } from "@/components/demo-video";
+import { Device } from "@/components/device";
 import { SiteMotion } from "@/components/site-motion";
 import { StepArt } from "@/components/step-art";
 import { SystemMap } from "@/components/system-map";
 import { education, languages, skills } from "@/content/background";
 import { career, highlights } from "@/content/career";
-import { caseStudy, categories, weighbridges } from "@/content/portfolio";
+import { caseStudy, categories } from "@/content/portfolio";
 import { products } from "@/content/products";
 import { person, site } from "@/content/site";
 
@@ -239,15 +239,6 @@ export default function Home() {
               </div>
             </div>
           </article>
-          <article id="weighbridges" className="mt-20 grid scroll-mt-10 gap-8 lg:mt-32 lg:grid-cols-[5fr_8fr] lg:items-center lg:gap-14">
-            <div className="mid">
-              <h2 data-light className="!text-[clamp(1.6rem,1.2rem+1.8vw,2.75rem)]">{weighbridges.title}</h2>
-              <p className="mt-4 text-mist">{weighbridges.text}</p>
-              <p className="mt-4 text-mist">{weighbridges.own}</p>
-              <p className="mt-5"><Link className="text-link" href="/docknet">See DockNet</Link></p>
-            </div>
-            <DemoVideo slug="docknet" label={products.find((p) => p.slug === "docknet")!.video!} phone={false} />
-          </article>
           <div id="products" className="mid mt-20 scroll-mt-10 lg:mt-32">
             <h2 data-light>Products of my own</h2>
             <p className="mt-5 max-w-[52ch] text-mist">These I designed and built myself, so I can show them. Open one to see inside.</p>
@@ -256,7 +247,10 @@ export default function Home() {
             {products.map((p) => (
               <li key={p.slug} id={p.slug} className="scroll-mt-10">
                 <Link href={`/${p.slug}`} className="work">
-                  <span className="work-shot"><Image src={`/work/${p.cover}.webp`} alt="" width={1600} height={1000} /></span>
+                  <span className="work-shot">
+                    <Device kind="laptop"><Image src={`/work/${p.cover}.webp`} alt="" width={1600} height={1000} /></Device>
+                    <Device kind="phone"><Image src={`/work/${p.phoneCover ?? `${p.cover}-phone`}.webp`} alt="" width={780} height={1600} /></Device>
+                  </span>
                   <h3 className="mt-5 !text-2xl [font-stretch:114%]">{p.name}</h3>
                   <p className="mt-1.5 text-mist">{p.lead}</p>
                   <span className="work-more"><span className="text-link">See details</span></span>
